@@ -7,7 +7,7 @@
 
 **Scope:** Public NREL/Open Energy Data Initiative (OEDI) PVDAQ System 2107 operational-channel replay. This repository **does not** contain the restricted Qatar field data, confidential PV module/vendor/channel crosswalks, Qatar analysis binaries, emails, the manuscript under author approval, or the owner's restricted release archive.
 
-**Current manuscript (author review):** *Auditing PV Performance Rankings Beyond Prediction Accuracy: Evidence from Qatar and Public Inverter Data* (Qatar B R7R7-EP11; *Solar* journal target, not submitted). Public status of this OEDI-only repository **does not** mean all-coauthor, Qatar data-owner, or journal approval of the paper.
+**Historical manuscript context (EP11 author-review snapshot):** *Auditing PV Performance Rankings Beyond Prediction Accuracy: Evidence from Qatar and Public Inverter Data* (Qatar B R7R7-EP11). This title and version describe the earlier public audit context, not a statement of the current manuscript title, version or submission status. Public status of this OEDI-only repository **does not** mean all-coauthor, Qatar data-owner, or journal approval of the paper.
 
 ## What reviewers can reproduce
 
@@ -48,7 +48,7 @@ These steps are also defined in [the public OEDI-only verification workflow](.gi
 
 Public underlying source: Deline et al. (2021), **Photovoltaic Data Acquisition (PVDAQ) Public Datasets**, OEDI/NREL, DOI [10.25984/1846021](https://doi.org/10.25984/1846021). System: PVDAQ 2107. See also [openEDI documentation](https://github.com/openEDI/documentation/blob/main/pvdaq.md).
 
-This package redistributes daily derived analysis objects from the public operational-channel cohort only. The original source and its terms govern the upstream dataset. **No license to use private Qatar project material is conveyed.** This repository does not currently grant a new general software-reuse license; publishing the code for reviewer inspection does not itself certify permission to reuse third-party inputs.
+This package redistributes daily derived analysis objects from the public operational-channel cohort only. The upstream PVDAQ dataset (DOI 10.25984/1846021) is listed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) in the [U.S. Department of Energy dataset catalog](https://catalog.data.gov/dataset/photovoltaic-data-acquisition-pvdaq-public-datasets), checked 2026-12-01. Retain upstream attribution, source links, license information and identification of transformations when reusing data. This is an upstream data-license statement, not a new license grant for this repository's software or any other dataset. **No license to use private Qatar project material is conveyed.** This repository does not currently grant a new general software-reuse license; publishing the code for reviewer inspection does not itself certify permission to reuse third-party inputs.
 
 Correspondence/permission requests for the private Qatar branch must go to the original data owner. Do not file private data or owner correspondence as public GitHub issues.
 
