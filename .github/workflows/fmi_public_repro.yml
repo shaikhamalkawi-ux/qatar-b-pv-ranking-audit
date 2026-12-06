@@ -6,6 +6,10 @@ on:
       - 'extensions/fmi_conditional_r30/**'
       - 'docs/index.html'
       - 'docs/app-engine.js'
+      - 'docs/dashboard-*.js'
+      - 'docs/dashboard.css'
+      - 'docs/test-dashboard.js'
+      - 'docs/APP_AND_FMI_PUBLIC_RELEASE.md'
       - 'docs/PV_Ranking_Audit_Example.ipynb'
       - '.github/workflows/fmi_public_repro.yml'
   workflow_dispatch:
@@ -31,4 +35,6 @@ jobs:
       - name: Verify released file hashes
         run: sha256sum -c extensions/fmi_conditional_r30/PUBLIC_RELEASE_SHA256SUMS.txt
       - name: Test educational example
-        run: node docs/test-app.js
+        run: |
+          node docs/test-app.js
+          node docs/test-dashboard.js
