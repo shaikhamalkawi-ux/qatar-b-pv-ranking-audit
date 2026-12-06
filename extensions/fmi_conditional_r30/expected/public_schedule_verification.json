@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "checks": {
+    "exact_weight_day_checks": 1350,
+    "pair_vertex_checks": 90,
+    "interval_matching_checks": 6216,
+    "partition_checks": 221926,
+    "frontier_checks": 906,
+    "target_checks": 906,
+    "daily_reachability_checks": 1812,
+    "interval_witness_checks": 6216
+  },
+  "Kuopio_expanded_exact_upper_lower": {
+    "0": 106,
+    "1": 107,
+    "2": 108,
+    "3": 108,
+    "4": 109
+  },
+  "saturation_four_disjoint_cut_windows": "PASS",
+  "scope": "Independent exact integer arithmetic on frozen daily arrays; supplied pair proofs and exhaustive cuts up to three changes, not an independent raw-data replay or prospective test."
+}

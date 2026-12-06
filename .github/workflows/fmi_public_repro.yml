@@ -1,0 +1,34 @@
+name: Public FMI frozen-array certificate reproduction
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'extensions/fmi_conditional_r30/**'
+      - 'docs/index.html'
+      - 'docs/app-engine.js'
+      - 'docs/PV_Ranking_Audit_Example.ipynb'
+      - '.github/workflows/fmi_public_repro.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-fmi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Reproduce public conditional certificates
+        working-directory: extensions/fmi_conditional_r30
+        run: |
+          python verify_sc3.py inputs
+          python verify_schedule.py inputs expected
+          python build_gain_schedule.py inputs "$RUNNER_TEMP/fmi_r30"
+          python verify_gain_schedule.py inputs "$RUNNER_TEMP/fmi_r30"
+          python compare_generated.py "$RUNNER_TEMP/fmi_r30"
+      - name: Verify released file hashes
+        run: sha256sum -c extensions/fmi_conditional_r30/PUBLIC_RELEASE_SHA256SUMS.txt
+      - name: Test educational example
+        run: node docs/test-app.js

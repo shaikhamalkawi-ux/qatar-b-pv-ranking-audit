@@ -1,13 +1,33 @@
-# Qatar B — PV ranking audit: public OEDI-only reproduction
+# Qatar B — PV ranking audit and interactive research application
+
+**Author and maintainer:** Ghassan Malkawi, Higher Colleges of Technology, Al Ain, United Arab Emirates.
+
+Companion software and shareable public-source data for *Beyond Prediction Accuracy: Reliability, Stability, and Repairability of Photovoltaic Performance Rankings* (Qatar B). This public release includes the earlier OEDI audit and the Finnish FMI conditional finite-record certificates, including the R29 scheduled capacities and R30 coherent-gain transitions. The manuscript is an author-review candidate, not an accepted or submitted paper.
+
+## Application and latest public reproduction
+
+- **[Interactive browser application](https://shaikhamalkawi-ux.github.io/qatar-b-pv-ranking-audit/)** — GitHub Pages publishing must be enabled in repository settings. [Download the self-contained HTML](docs/index.html) to run it offline immediately.
+- **[Runnable six-day example in Colab](https://colab.research.google.com/github/shaikhamalkawi-ux/qatar-b-pv-ranking-audit/blob/main/docs/PV_Ranking_Audit_Example.ipynb)** · [notebook source](docs/PV_Ranking_Audit_Example.ipynb). No private data needed; Google authentication may be required for execution.
+- **[Public FMI conditional reproduction package](extensions/fmi_conditional_r30/README.md)**: four overlapping Helsinki/Kuopio cases, public-source-derived daily arrays, support and calibration records, exact certificate builders and independent verifiers, archived certificates, reproducible full ledger hashes and CI workflow.
+- **[Application use and deployment guide](docs/APP_AND_FMI_PUBLIC_RELEASE.md)**.
+
+The easy example shows exactly 3, 4 and 5 acceptable days with zero, one and two changes, respectively, out of six synthetic dates. The real-data view independently evaluates archived schedules over exact gain cells and interprets the verified Kuopio 109-date transition. This is retrospective research software, not a deployed control system or a measurement uncertainty estimator. The original DC voltage admission gate is unavailable for FMI; the new extension does not establish full-gate portability. No restricted Qatar telemetry, mapping, correspondence, manuscript or private archives are released. FMI upstream data rights and attribution are documented in the extension. No new general software license is selected.
+
+---
+
+## Historical OEDI-only public reproduction
+
+The original OEDI instructions below are retained for reproducibility; statements describing the historical OEDI-only bundle apply to those files, not the separate FMI extension or synthetic application above.
+
 
 **Author and maintainer:** Ghassan Malkawi  
 **Affiliation:** Higher Colleges of Technology, Al Ain, United Arab Emirates.
 
 **Reviewer access:** This is a public repository. The OEDI-only code and derived daily inputs can be inspected or downloaded without collaborator invitations. Use the commands below to reproduce the documented decision-endpoint checks.
 
-**Scope:** Public NREL/Open Energy Data Initiative (OEDI) PVDAQ System 2107 operational-channel replay. This repository **does not** contain the restricted Qatar field data, confidential PV module/vendor/channel crosswalks, Qatar analysis binaries, emails, the manuscript under author approval, or the owner's restricted release archive.
+**Scope:** Public NREL/Open Energy Data Initiative (OEDI) PVDAQ System 2107 operational-channel replay. Neither this historical bundle nor the current repository contains the restricted Qatar field data, confidential PV module/vendor/channel crosswalks, Qatar analysis binaries, emails, the manuscript under author approval, or the owner's restricted release archive.
 
-**Historical manuscript context (EP11 author-review snapshot):** *Auditing PV Performance Rankings Beyond Prediction Accuracy: Evidence from Qatar and Public Inverter Data* (Qatar B R7R7-EP11). This title and version describe the earlier public audit context, not a statement of the current manuscript title, version or submission status. Public status of this OEDI-only repository **does not** mean all-coauthor, Qatar data-owner, or journal approval of the paper.
+**Historical manuscript context (EP11 author-review snapshot):** *Auditing PV Performance Rankings Beyond Prediction Accuracy: Evidence from Qatar and Public Inverter Data* (Qatar B R7R7-EP11). This title and version describe the earlier public audit context, not a statement of the current manuscript title, version or submission status. Public status of the historical OEDI-only bundle **does not** mean all-coauthor, Qatar data-owner, or journal approval of the paper.
 
 ## What reviewers can reproduce
 
@@ -54,4 +74,4 @@ Correspondence/permission requests for the private Qatar branch must go to the o
 
 ## Relationship to the manuscript
 
-The manuscript links to the public repository at https://github.com/shaikhamalkawi-ux/qatar-b-pv-ranking-audit in its Data availability and reproducibility section. Repository citation metadata identify **Ghassan Malkawi** as the sole software author; upstream data attribution is retained separately. This repository supports the OEDI external component, **not** the confidential Qatar calculations. Original baseline reviewer snapshot `b552f77c4dc6e4341f60759a6c3ac2db985c9d85` and selection-depth/month-reference source snapshot `bde04df0dcc3f37e63ba755a4146c07819d02cb6` remain unchanged. The new 360-window code and frozen ledger are published under `extensions/calibration_support_360/`. See [EP11 public synchronization and scope](docs/EP11_PUBLIC_SYNC_SCOPE.md). Do not describe the study as fully open-data reproducible.
+The manuscript links to the public repository at https://github.com/shaikhamalkawi-ux/qatar-b-pv-ranking-audit in its Data availability and reproducibility section. Repository citation metadata identify **Ghassan Malkawi** as the sole software author; upstream data attribution is retained separately. The historical OEDI bundle supports the OEDI external component, **not** the confidential Qatar calculations. The separate FMI extension above supports its conditional DC-context calculations. Original baseline reviewer snapshot `b552f77c4dc6e4341f60759a6c3ac2db985c9d85` and selection-depth/month-reference source snapshot `bde04df0dcc3f37e63ba755a4146c07819d02cb6` remain unchanged. The new 360-window code and frozen ledger are published under `extensions/calibration_support_360/`. See [EP11 public synchronization and scope](docs/EP11_PUBLIC_SYNC_SCOPE.md). Do not describe the study as fully open-data reproducible.

@@ -1,0 +1,33 @@
+{
+  "project": "10 Qater: B paper",
+  "stage": "EP39R27 FMI SC3 conditional DC-context replay, research-only; R28 not opened",
+  "source": "FMI METIS v4 https://fmi.b2share.csc.fi/records/238fk-zyw57, DOI 10.57707/fmi-b2share.c7b3ec9f19324a6497639d6d8c0cde84; Karhu et al. (2026), Geoscience Data Journal 13 e70039, https://doi.org/10.1002/gdj3.70039, Table 1, sections 2.1.1, 2.1.3, 2.2, 2.3.3 and 2.3.4",
+  "source_collection": "One FMI collection, two distinct sites, each with two substrings sharing an inverter; not four independent sites or two independent source collections. CC-BY dataset metadata; public release contains only derived FMI records.",
+  "source_gate": "Original positive-DC-voltage gate remains HOLD: Helsinki and Kuopio CSV headers provide DC string powers and total inverter DC power, not DC voltage. Common measured POA at 15 degrees is a shared site covariate, not per-string irradiance. Per-string temperature sensors are documented; both required finite. Adapted conditional DC context, not a pass of Qatar/HKUST full gate or proof of hardware health. Source manual QC is subjective and incomplete; snow and QC labels were compiled retrospectively, may depend on response. No causal-time or prospective claim. Missing/invalid fields fail closed; no imputation, interpolation, deduplication, time shift or date replacement.",
+  "ratings_Wp": {
+    "Helsinki": [
+      10500,
+      10500
+    ],
+    "Kuopio": [
+      9880,
+      10400
+    ]
+  },
+  "ratings_basis": "Descriptor Table 1 and site subsection: Helsinki 42 x 250 Wp per substring; Kuopio 38 x 260 and 40 x 260 Wp, respectively. Do not use aggregate AC rating or split Kuopio equally.",
+  "calendar": {
+    "development": 2019,
+    "calibration": 2020,
+    "evaluation": 2021
+  },
+  "time_support": "Exact UTC 1-min end-of-window labels. Require at least 30 qualifying recorded minutes/hour and 8 qualifying hours/date (same 30-min/8-hour Qatar criterion; 6 five-minute slots/hour in R17/R18). At least 20 admitted dates in each year. Only minutes on retained hours/dates; never fill. Timestamp-only SC2 counts are upper bounds.",
+  "common_fields": "utctime, pv_str_1, pv_str_2, pv_inv_in, GLOBA_PT1M_AVG(:31), TA_PT1M_AVG(:31), TTECH_PT1M_AVG(:32), TTECH_PT1M_AVG(:33), dataQC, vis_SnoP; literal original units. Common measured POA and nearby ambient air used for public A/B; no requirement for DNI (not measured in Kuopio). Both measured module temperatures required for support only, not introduced as predictors.",
+  "shared_filter": "Exact unique UTC minutes; 2019--2021; both DC string powers, inverter DC power, common POA, common ambient, both module temperatures finite; POA 200--1200 W/m2 inclusive; each string power strictly greater than 1% of its own DC nameplate; inverter DC power strictly positive. No voltage replacement/equivalence assertion. Date and hour support as above.",
+  "modes": {
+    "as_recorded": "Shared filter only. Retains snow, source QC problems and documented fault when they meet numeric support; historical as-recorded stress diagnostic, not normal operation or full admission.",
+    "source_qc": "Shared filter plus source dataQC=1 and vis_SnoP=0 on retained minutes (source's manual flag, not a new probability), and exclude Kuopio UTC dates >=2021-10-22 from this mode only (documented partial inverter fault from that date; retained in as_recorded). Source cautions that manual/PVQC flags do not catch all faults including early spring wake-up. This is a quality-conditioned retrospective record, not verified fault-free operation. Both modes and both sites reported; no selection by outcomes; report failures as well."
+  },
+  "models": "R17/R18/R21 public A/B no-intercept OLS on development minutes; shared g=POA/1000 and theta=local ambient-25; A=[g], B=[g,g*theta,g*(g-1)]. HGB per candidate, dev daily A/B inputs and dev daily measured response, fixed max_iter=100,max_leaf_nodes=7,min_samples_leaf=5,learning_rate=.05,l2_regularization=1,early_stopping=False,random_state=0. Five B vertices: base, calibration mean ratio, residual mean, residual median, LS gain; expanded ten vertices add identical HGB transformations. Frozen local fits, not transported coefficients. Require full-rank design and positive finite daily maxima; hold otherwise. No tuning, no output-based gate or choice.",
+  "certificates": "Export float values using .17g decimal representation, exact rational acceptability at 2% regret, strict >0 and weak >=0 maximal candidate margin over vertices. Common strict lower witness from all vertices and pairwise edge midpoints; common upper weak daily capacity; no optimum claim when interval open. ceil(0.8*N) illustrative target. Fixed calibration mean leader and chronological age<=7 preceding admitted evaluation date reference, reset at start; deterministic first-index tie convention for labels, both acceptable if tied. No verified receipt times. Report MAE, regret and wrong-leader counts; separate observed ties. Independent stdlib CSV support/means replay and Decimal certificate check, not independent HGB retraining.",
+  "release": "Public conditional FMI reproduction, authorized for publication of code and shareable derived inputs; original Qatar voltage gate remains HOLD. No raw Qatar data, no new independent raw replay. This release does not imply manuscript approval."
+}

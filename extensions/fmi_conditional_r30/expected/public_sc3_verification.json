@@ -1,0 +1,146 @@
+{
+  "stage": "SC3A frozen-array review, research only",
+  "input_manifest_sha256": "616e7ff15fd98667d379e1721813bff4caa137b6d5b363f2dd61f0014bd9115b",
+  "manifest_rows": 29,
+  "cases": [
+    {
+      "site": "Helsinki",
+      "mode": "as_recorded",
+      "eval_days": 124,
+      "target": 100,
+      "families": {
+        "original": {
+          "strict_daily": 121,
+          "weak_daily": 121,
+          "common_lower": 121,
+          "common_upper": 121
+        },
+        "expanded": {
+          "strict_daily": 121,
+          "weak_daily": 121,
+          "common_lower": 121,
+          "common_upper": 121
+        }
+      }
+    },
+    {
+      "site": "Helsinki",
+      "mode": "source_qc",
+      "eval_days": 118,
+      "target": 95,
+      "families": {
+        "original": {
+          "strict_daily": 118,
+          "weak_daily": 118,
+          "common_lower": 118,
+          "common_upper": 118
+        },
+        "expanded": {
+          "strict_daily": 118,
+          "weak_daily": 118,
+          "common_lower": 118,
+          "common_upper": 118
+        }
+      }
+    },
+    {
+      "site": "Kuopio",
+      "mode": "as_recorded",
+      "eval_days": 111,
+      "target": 89,
+      "families": {
+        "original": {
+          "strict_daily": 105,
+          "weak_daily": 105,
+          "common_lower": 105,
+          "common_upper": 105
+        },
+        "expanded": {
+          "strict_daily": 109,
+          "weak_daily": 109,
+          "common_lower": 105,
+          "common_upper": 109
+        }
+      },
+      "refined_expanded_common": {
+        "strict_lower": 106,
+        "weak_upper": 106,
+        "weights_V1_to_V10": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "9/25",
+          "0",
+          "16/25",
+          "0",
+          "0",
+          "0"
+        ],
+        "failed_dates": [
+          "2021-03-30",
+          "2021-03-31",
+          "2021-04-28",
+          "2021-05-05",
+          "2021-08-04"
+        ],
+        "minimum_absolute_strict_success_margin": "313633043923413/312500000000000000",
+        "disjoint_conflict_certificates": [
+          {
+            "date1": "2021-08-04",
+            "date2": "2021-05-29",
+            "lambda": "27/125",
+            "max_combined_vertex_margin": "-96903848857539/6250000000000000000",
+            "all_10_negative": true
+          },
+          {
+            "date1": "2021-05-30",
+            "date2": "2021-03-30",
+            "lambda": "139/200",
+            "max_combined_vertex_margin": "-4403815218377/2000000000000000000",
+            "all_10_negative": true
+          },
+          {
+            "date1": "2021-05-09",
+            "date2": "2021-05-05",
+            "lambda": "331/500",
+            "max_combined_vertex_margin": "-190573925681787/50000000000000000000",
+            "all_10_negative": true
+          }
+        ],
+        "interpretation": "post-exposure common feasibility certificate, not a deployable selector or validation of a new model; each pair cannot both weakly succeed because a positive convex combination of signed margins is strictly negative at every vertex"
+      }
+    },
+    {
+      "site": "Kuopio",
+      "mode": "source_qc",
+      "eval_days": 100,
+      "target": 80,
+      "families": {
+        "original": {
+          "strict_daily": 100,
+          "weak_daily": 100,
+          "common_lower": 100,
+          "common_upper": 100
+        },
+        "expanded": {
+          "strict_daily": 100,
+          "weak_daily": 100,
+          "common_lower": 100,
+          "common_upper": 100
+        }
+      }
+    }
+  ],
+  "checks": {
+    "acceptance": 906,
+    "day_reachability": 1812,
+    "fixed_witness": 31710,
+    "metric": 72,
+    "correction_values": 29120,
+    "support": 1456
+  },
+  "raw_retraining": false,
+  "scope": "exact rational arithmetic on archived decimal arrays; no new raw cohort, no receipt-time evidence, no voltage admission, no manuscript promotion",
+  "status": "PASS"
+}

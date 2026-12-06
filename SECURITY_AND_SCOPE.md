@@ -1,7 +1,7 @@
 # Public-scope and confidentiality boundary
 
-- Only OEDI PVDAQ 2107 derived daily data and OEDI audit scripts are included.
-- Forbidden in this repository: Qatar raw telemetry, restricted analysis code/binaries and zipped source packages, confidential module/product/channel crosswalks, unpublished QEERI emails, institutional approvals, unpublished manuscript or figures containing owner-derived results.
-- Review visibility does not imply approval to publicly release other components of the paper.
-- Do **not** open a GitHub issue with any private owner data or emails.
-- This archive supports **only** the public external OEDI replay, not the private Qatar results.
+- Allowlisted public materials: existing OEDI PVDAQ 2107 public-derived records and scripts; FMI METIS v4 Helsinki/Kuopio public-derived conditional inputs and exact verifiers under `extensions/fmi_conditional_r30/`; synthetic/browser example and one audited public notebook under `docs/`. Public source licenses and attribution are documented in the READMEs.
+- Forbidden: Qatar raw telemetry, restricted analysis code/binaries, private ZIP archives, confidential module/product/channel mappings, unpublished owner correspondence and approvals, unpublished manuscript and figures containing owner-derived results, credentials, and unpublished private data.
+- FMI is a distinct conditional context with missing voltage admission. No full-gate validation, prospective operation, actual calibration uncertainty or author/journal approval is claimed.
+- Do not submit private data or owner correspondence to public GitHub issues or the application. The browser calculator processes user-entered example data locally without uploads.
+- Public code access is not a blanket software license or permission to redistribute any confidential source. Preserve upstream attribution and access restrictions.

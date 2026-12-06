@@ -30,10 +30,13 @@ for path in ['POLICY_COMPARISON_ALL_THRESHOLDS.csv','SOURCE_CALIBRATION_GATE.csv
 for p in ROOT.rglob('*'):
     if not p.is_file() or '.git' in p.parts: continue
     forbidden_extensions={'.zip','.pdf','.docx','.xls','.xlsx','.eml','.msg','.pem','.key','.ipynb'}
-    required(p.suffix.lower() not in forbidden_extensions,f'Binary/forbidden file: {p}')
+    if p.relative_to(ROOT).as_posix()=='docs/PV_Ranking_Audit_Example.ipynb':
+        required(hashlib.sha256(p.read_bytes()).hexdigest()=='4691119b0047561d9c3f547495f28a67139673ff75bd767630415e350bc9542c','Public synthetic notebook hash mismatch')
+    else:
+        required(p.suffix.lower() not in forbidden_extensions,f'Binary/forbidden file: {p}')
     required(p.stat().st_size<3000000,f'Unexpected large payload: {p}')
     if p.suffix in ('.csv','.json'):
         content=p.read_text(encoding='utf-8',errors='replace').lower()
         for term in ('@hbku.edu.qa','@hct.ac.ae','perc-m7','shj-m5','gpoa_2','gpoa_3','gpoa_4','e_13_'):
             required(term not in content,f'Sensitive content: {p} {term}')
-print('PUBLIC OEDI-ONLY AUDIT PASS: 5 frozen comparator tables, no restricted Qatar payload')
+print('PUBLIC OEDI AUDIT PASS: 5 frozen comparator tables; public-scope guard including one hash-locked synthetic notebook')

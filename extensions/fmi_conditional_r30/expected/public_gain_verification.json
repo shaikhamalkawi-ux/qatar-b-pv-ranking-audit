@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "scope": "Independent integer-scaled exact verification from public FMI-derived arrays, supplied rational schedules/pairs and complete cell coverage; no raw fitting. Proof combines monotonic nested gain boxes, strict uniform witnesses and disjoint cut windows, including weak favorable-tie upper bounds.",
+  "checks": {
+    "acceptance_integer_comparisons": 2291204,
+    "metric_cells": 47118,
+    "complete_partitions": 268,
+    "summary_extrema": 266,
+    "uniform_saturation_cells": 88,
+    "forced_label_scenarios": 18,
+    "pair_vertex_inequalities": 90,
+    "disjoint_windows": 9,
+    "transition_boundary_checks": 4
+  },
+  "exact_minimum_changes": [
+    "4 for [0,b1]",
+    "5 for (b1,b2]",
+    "uniform 109 target impossible for b>b2 (b<1)"
+  ]
+}
