@@ -4,9 +4,9 @@ Companion to *Beyond Prediction Accuracy: Reliability, Stability, and Repairabil
 
 ## Try the application
 
-- [Browser application (GitHub Pages)](https://shaikhamalkawi-ux.github.io/qatar-b-pv-ranking-audit/) — requires Pages deployment to be enabled in the repository settings.
+- [Browser application (GitHub Pages)](https://shaikhamalkawi-ux.github.io/qatar-b-pv-ranking-audit/) — primary HTML/JavaScript interface; publicly deployed on 6 December 2026.
 - [Self-contained browser application source](../../docs/index.html): download the raw HTML and open it locally. All computations run in the browser; no server, credentials or external data uploads are needed.
-- [Simple example notebook](../../docs/PV_Ranking_Audit_Example.ipynb) · [Open in Colab](https://colab.research.google.com/github/shaikhamalkawi-ux/qatar-b-pv-ranking-audit/blob/main/docs/PV_Ranking_Audit_Example.ipynb) (Google authentication may be required to execute).
+- [Optional Python reproduction notebook](../../docs/PV_Ranking_Audit_Example.ipynb) · [Open in Colab](https://colab.research.google.com/github/shaikhamalkawi-ux/qatar-b-pv-ranking-audit/blob/main/docs/PV_Ranking_Audit_Example.ipynb) (Google authentication may be required to execute).
 
 The synthetic example provides exact two-candidate/two-vertex strict lower and favorable-tie upper certificates. The field example evaluates archived schedules and exact gain-cell reachability, and applies the specific verified Kuopio 109-date certificate; it is not a general arbitrary-dimension schedule optimizer.
 
