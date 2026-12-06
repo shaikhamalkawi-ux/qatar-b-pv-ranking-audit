@@ -9,6 +9,7 @@ on:
       - 'docs/dashboard-*.js'
       - 'docs/dashboard.css'
       - 'docs/test-dashboard.js'
+      - 'docs/test-sim1.js'
       - 'docs/APP_AND_FMI_PUBLIC_RELEASE.md'
       - 'docs/PV_Ranking_Audit_Example.ipynb'
       - '.github/workflows/fmi_public_repro.yml'
@@ -38,3 +39,4 @@ jobs:
         run: |
           node docs/test-app.js
           node docs/test-dashboard.js
+          node docs/test-sim1.js
