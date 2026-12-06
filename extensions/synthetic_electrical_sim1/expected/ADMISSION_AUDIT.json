@@ -1,0 +1,44 @@
+{
+  "daily_rows": 1344,
+  "electrical_rows": 7680,
+  "max_daily_prediction_abs_difference_pu": 4.99711383383783e-13,
+  "max_metric_abs_difference": 2.6645352591003757e-15,
+  "max_ols_coefficient_abs_difference": 5.551115123125783e-16,
+  "max_physical_or_label_abs_difference_pu": 4.989897384177766e-13,
+  "min_abs_vertex_margin_pu": 0.000201194418,
+  "model_metric_rows": 168,
+  "no_gain_scenarios": [
+    {
+      "daily_strict_lower": 48,
+      "full_hull_verdict": "ATTAINED",
+      "physical_case": "H0S0",
+      "physical_leader_changes_vs_control": 0
+    },
+    {
+      "daily_strict_lower": 38,
+      "full_hull_verdict": "EXCLUDED",
+      "physical_case": "H1S0",
+      "physical_leader_changes_vs_control": 10
+    },
+    {
+      "daily_strict_lower": 44,
+      "full_hull_verdict": "ATTAINED",
+      "physical_case": "H0S1",
+      "physical_leader_changes_vs_control": 4
+    },
+    {
+      "daily_strict_lower": 34,
+      "full_hull_verdict": "EXCLUDED",
+      "physical_case": "H1S1",
+      "physical_leader_changes_vs_control": 14
+    }
+  ],
+  "scenario_verdict_counts": {
+    "ATTAINED": 10,
+    "EXCLUDED": 18
+  },
+  "scope": "independent electrical-ledger to frozen daily audit; numerical cross-check of model, not field validation",
+  "source_archive_sha256": "f18bb6702204e07cefc8d078189873742cc475b8bd9802bf594781dc44d71c53",
+  "status": "PASS",
+  "uniform_sign_distinct_days": 48
+}

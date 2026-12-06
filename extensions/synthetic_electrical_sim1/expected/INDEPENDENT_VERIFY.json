@@ -1,0 +1,18 @@
+{
+  "external_library_gate": "PASS_PVLIB_NUMERICAL_GATE",
+  "max_power_balance_abs_W": 0.0,
+  "no_physical_field_validation": true,
+  "protocol_sha256": "b683b167f5c2bca1d19c46d9db7944674c596c09780970b16ba608313bd22c39",
+  "scenario_count": 28,
+  "scope": "stored synthetic decimal ledger only; all five vertex margins have the same nonzero sign on every date; the full-hull common and scheduled capacity therefore equals the daily count, even without optimizing additional weights",
+  "stats": {
+    "electrical_balance_checks": 7680,
+    "exact_acceptance_inequalities": 2688,
+    "exact_schedule_witness_day_checks": 13440,
+    "field_measurements": 0,
+    "gain_invariance_days": 1344,
+    "margin_checks": 6720,
+    "uniform_vertex_sign_days": 1344
+  },
+  "status": "PASS"
+}
