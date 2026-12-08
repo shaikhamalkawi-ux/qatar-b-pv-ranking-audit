@@ -23,6 +23,8 @@ jobs:
           node-version: '22'
       - name: Verify released source hashes
         run: grep '  docs/engineer/' PUBLIC_SHA256SUMS.txt | sha256sum -c -
+      - name: Verify exact workbook cells against public CSVs
+        run: python docs/engineer/verify_workbooks.py
       - name: Rebuild the browser application from frozen public input
         run: |
           python docs/engineer/build.py extensions/georgia_r32/Georgia_R32_Public_FrozenProof.zip

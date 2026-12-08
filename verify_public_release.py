@@ -34,6 +34,12 @@ for p in ROOT.rglob('*'):
         required(hashlib.sha256(p.read_bytes()).hexdigest()=='4691119b0047561d9c3f547495f28a67139673ff75bd767630415e350bc9542c','Public synthetic notebook hash mismatch')
     elif p.relative_to(ROOT).as_posix()=='extensions/georgia_r32/Georgia_R32_Public_FrozenProof.zip':
         required(p.stat().st_size==241551 and hashlib.sha256(p.read_bytes()).hexdigest()=='4d59bf21ae23839f255d2cc53fb41b597e20a8049364b947d6ff8427ed3e522d','Public Georgia proof archive hash mismatch')
+    elif p.relative_to(ROOT).as_posix()=='docs/engineer/workbooks/PV_Georgia_132_Days.xlsx':
+        required(p.stat().st_size==109129 and hashlib.sha256(p.read_bytes()).hexdigest()=='037f6cb127573b61e1e63dee748f48358341b5a9cf6657bccd7994ac518f9833','Public Excel workbook hash mismatch')
+    elif p.relative_to(ROOT).as_posix()=='docs/engineer/workbooks/PV_Input_Template.xlsx':
+        required(p.stat().st_size==6156 and hashlib.sha256(p.read_bytes()).hexdigest()=='fa434ad33b1f911d35db4726781b42342a2b04e9d7f4a05eda9163009e043350','Public Excel workbook hash mismatch')
+    elif p.relative_to(ROOT).as_posix()=='docs/engineer/workbooks/PV_Six_Day_Example.xlsx':
+        required(p.stat().st_size==6068 and hashlib.sha256(p.read_bytes()).hexdigest()=='901001eac480872e3b369ae6c0c5ca2d3d5cc1cb6ae99b762c7e80b887c17106','Public Excel workbook hash mismatch')
     else:
         required(p.suffix.lower() not in forbidden_extensions,f'Binary/forbidden file: {p}')
     required(p.stat().st_size<3000000,f'Unexpected large payload: {p}')
@@ -41,4 +47,4 @@ for p in ROOT.rglob('*'):
         content=p.read_text(encoding='utf-8',errors='replace').lower()
         for term in ('@hbku.edu.qa','@hct.ac.ae','perc-m7','shj-m5','gpoa_2','gpoa_3','gpoa_4','e_13_'):
             required(term not in content,f'Sensitive content: {p} {term}')
-print('PUBLIC OEDI AUDIT PASS: 5 frozen comparator tables; public-scope guard including hash-locked public notebook and Georgia proof archive')
+print('PUBLIC OEDI AUDIT PASS: 5 frozen comparator tables; public-scope guard including hash-locked public notebook, Georgia proof archive and three Excel workbooks')

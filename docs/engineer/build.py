@@ -1,5 +1,5 @@
 from pathlib import Path
-import zipfile,json,csv,io,hashlib
+import zipfile,json,csv,io,hashlib,base64
 p=Path(__file__).resolve().parent
 import sys
 z=Path(sys.argv[1]) if len(sys.argv)>1 else p/'Georgia_R32_Public_FrozenProof.zip'
@@ -14,5 +14,7 @@ s=io.StringIO(newline='');w=csv.writer(s,lineterminator='\n');w.writerow(['date'
 for i,(a,b,p1,p2,p3,p4) in enumerate(toy,1):
  w.writerow([f'2026-01-{i:02}','A',a,p1,p3]);w.writerow([f'2026-01-{i:02}','B',b,p2,p4])
 toy=s.getvalue();(p/'example.csv').write_text(toy)
-html=(p/'template.html').read_text().replace('/*CORE*/',(p/'engineer-core.js').read_text()).replace('/*EXAMPLES*/','const EXAMPLES='+json.dumps({'toy':toy,'georgia':geo},ensure_ascii=True).replace('</','<\\/')+';').replace('/*UI*/',(p/'engineer-ui.js').read_text())
+workbooks={f.name:base64.b64encode(f.read_bytes()).decode('ascii') for f in sorted((p/'workbooks').glob('*.xlsx'))}
+assert len(workbooks)==3
+html=(p/'template.html').read_text().replace('/*CORE*/',(p/'engineer-core.js').read_text()).replace('/*EXAMPLES*/','const EXAMPLES='+json.dumps({'toy':toy,'georgia':geo},ensure_ascii=True).replace('</','<\\/')+';').replace('/*EXCEL_READER*/',(p/'excel-reader.js').read_text()).replace('/*WORKBOOKS*/','const EXCEL_FILES='+json.dumps(workbooks,sort_keys=True)+';').replace('/*UI*/',(p/'engineer-ui.js').read_text())
 (p/'index.html').write_text(html)
