@@ -1,0 +1,34 @@
+name: Engineer Quick Audit verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/engineer/**'
+      - 'docs/index.html'
+      - '.github/workflows/engineer_quick_audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-engineer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify released source hashes
+        run: grep '  docs/engineer/' PUBLIC_SHA256SUMS.txt | sha256sum -c -
+      - name: Rebuild the browser application from frozen public input
+        run: |
+          python docs/engineer/build.py extensions/georgia_r32/Georgia_R32_Public_FrozenProof.zip
+          git diff --exit-code -- docs/engineer/index.html docs/engineer/example.csv docs/engineer/Georgia_frozen_nominal.csv
+      - name: Test bounds and independent exported proof replay
+        run: |
+          node docs/engineer/test-engineer.js
+          node docs/engineer/test-exports.js "$RUNNER_TEMP/engineer_exports"
+          python docs/engineer/verify_examples.py "$RUNNER_TEMP/engineer_exports"

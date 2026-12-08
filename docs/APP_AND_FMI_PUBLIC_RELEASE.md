@@ -2,6 +2,8 @@
 
 **Primary application:** [Open the HTML/JavaScript dashboard](https://shaikhamalkawi-ux.github.io/qatar-b-pv-ranking-audit/). All computations and downloads are local to your browser; no Python, login, server or external data upload is needed. Download the raw [self-contained HTML](index.html) for offline use. The permanent URL is unchanged.
 
+**For engineers:** [Engineer Quick Audit](engineer/index.html) and its [worked guide](engineer/guide.html) provide a separate nominal prepared-CSV workflow with a fail-closed readiness gate, a plain-language decision, printable report and verifiable JSON. The original four research views below remain unchanged.
+
 ## Four views
 
 1. **Simple example:** the six-date teaching example is calculated on opening. Set regret tolerance, required accepted dates and allowed weight changes. The default strict/weak schedule capacity is 5/6 at two changes. Quick buttons compare 0/1/2 changes (3/4/5 accepted dates). The complete budget frontier is recalculated from exact weight cells. The model comparison reports score MAE, mean regret among strict decisions, accepted decisions and tie counts. An optional CSV editor/import accepts 1–60 dates with columns `day,yA,yB,v1A,v1B,v2A,v2B`. Use positive observed scores and nonnegative predictions on a comparable scale; chronological order, unique labels, no embedded commas. Exports contain the full JSON audit or daily CSV, and the report can be printed.
