@@ -1,0 +1,25 @@
+name: Public Georgia exact proof reproduction
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'extensions/georgia_r32/**'
+      - '.github/workflows/georgia_public_proof.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-georgia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check and replay isolated public proof
+        run: |
+          echo '4d59bf21ae23839f255d2cc53fb41b597e20a8049364b947d6ff8427ed3e522d  extensions/georgia_r32/Georgia_R32_Public_FrozenProof.zip' | sha256sum -c -
+          mkdir "$RUNNER_TEMP/georgia-proof"
+          python -m zipfile -e extensions/georgia_r32/Georgia_R32_Public_FrozenProof.zip "$RUNNER_TEMP/georgia-proof"
+          python "$RUNNER_TEMP/georgia-proof/verify_release.py"

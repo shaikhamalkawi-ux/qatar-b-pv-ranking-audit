@@ -32,6 +32,8 @@ for p in ROOT.rglob('*'):
     forbidden_extensions={'.zip','.pdf','.docx','.xls','.xlsx','.eml','.msg','.pem','.key','.ipynb'}
     if p.relative_to(ROOT).as_posix()=='docs/PV_Ranking_Audit_Example.ipynb':
         required(hashlib.sha256(p.read_bytes()).hexdigest()=='4691119b0047561d9c3f547495f28a67139673ff75bd767630415e350bc9542c','Public synthetic notebook hash mismatch')
+    elif p.relative_to(ROOT).as_posix()=='extensions/georgia_r32/Georgia_R32_Public_FrozenProof.zip':
+        required(p.stat().st_size==241551 and hashlib.sha256(p.read_bytes()).hexdigest()=='4d59bf21ae23839f255d2cc53fb41b597e20a8049364b947d6ff8427ed3e522d','Public Georgia proof archive hash mismatch')
     else:
         required(p.suffix.lower() not in forbidden_extensions,f'Binary/forbidden file: {p}')
     required(p.stat().st_size<3000000,f'Unexpected large payload: {p}')
@@ -39,4 +41,4 @@ for p in ROOT.rglob('*'):
         content=p.read_text(encoding='utf-8',errors='replace').lower()
         for term in ('@hbku.edu.qa','@hct.ac.ae','perc-m7','shj-m5','gpoa_2','gpoa_3','gpoa_4','e_13_'):
             required(term not in content,f'Sensitive content: {p} {term}')
-print('PUBLIC OEDI AUDIT PASS: 5 frozen comparator tables; public-scope guard including one hash-locked synthetic notebook')
+print('PUBLIC OEDI AUDIT PASS: 5 frozen comparator tables; public-scope guard including hash-locked public notebook and Georgia proof archive')
