@@ -1,0 +1,24 @@
+name: Georgia alternative schedule proof
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'extensions/georgia_r32/alternative_schedule/**'
+      - 'extensions/georgia_r32/Georgia_R32_Public_FrozenProof.zip'
+      - '.github/workflows/georgia_alternative_schedule.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-alternative:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Replay exact alternative witness and compare
+        run: |
+          python extensions/georgia_r32/alternative_schedule/verify_alternative.py > "$RUNNER_TEMP/alternative.json"
+          cmp "$RUNNER_TEMP/alternative.json" extensions/georgia_r32/alternative_schedule/verification.json
